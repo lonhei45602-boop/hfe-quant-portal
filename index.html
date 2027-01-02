@@ -72,7 +72,7 @@
         <button type="button" id="btn-novice" class="active" onclick="setMode('novice')">[新手] 白話版（30秒）</button>
         <button type="button" id="btn-pro" class="pro-btn" onclick="setMode('pro')">[專業] 量化版（機構審計）</button>
       </div>
-      <div class="kpi-label">數據截至 2026-12-18 ｜ 生成 2026-12-29 15:52 HKT</div>
+      <div class="kpi-label">數據截至 2026-12-18 ｜ 生成 2027-01-02 19:03 HKT</div>
     </div>
   </div>
 
@@ -83,7 +83,7 @@
         定位：專注 <strong>副線研究與模擬記帳</strong>（主線暫緩待你決定何時啟動）。今日無須任何操作，系統會於 <strong>2027 首個美股交易日（1/4）</strong> 起自動追蹤並儲夠 60 筆真實前瞻紀錄。
       </div>
       <div class="hero-sub pro-only">
-        定位：Shadow-First 機構級回測與 2027 前瞻紙倉審計平台（Mainline Frozen Path A 嚴格隔離待命；DSR 上界 58.53% @ 最新分母 N=74，SR0=0.9139，v5.7 原值 62.71% @ N=55，均未達 95%，須完成 60 筆樣本外前瞻交易方解鎖升格評審）。
+        定位：Shadow-First 機構級回測與 2027 前瞻紙倉審計平台（Mainline Frozen Path A 嚴格隔離待命；DSR 上界 52.43% @ 最新分母 N=115，SR0=0.9730，v5.7 原值 62.71% @ N=55，均未達 95%，須完成 60 筆樣本外前瞻交易方解鎖升格評審）。
       </div>
       <div class="badges">
         <span class="badge ok">focus: 副線 (Shadow)</span>
@@ -122,14 +122,14 @@
           <div class="kpi-val">0 / 60 筆</div>
           <div class="prog-bar"><div class="prog-fill" style="width:0.0%;"></div></div>
           <div class="kpi-label novice-only">狀態：待 2027 開市自動模擬記帳</div>
-          <div class="kpi-label pro-only">狀態：standby_awaiting_2027_open ｜ DSR 58.53% (N=74；原 N=55 為 62.71%，Gate4&lt;95%)</div>
+          <div class="kpi-label pro-only">狀態：standby_awaiting_2027_open ｜ DSR 52.43% (N=115；原 N=55 為 62.71%，Gate4&lt;95%)</div>
         </div>
         <div class="card">
           <div class="kpi-label novice-only">免費數據額度狀態（剛開戶 100/月）</div>
           <div class="kpi-label pro-only">Longbridge 月度 Symbol 配額</div>
-          <div class="kpi-val warn">85 / 100</div>
-          <div class="kpi-label novice-only warn">接近上限（剩 5 個緩衝，距硬中止 90；1 月 1 日重置，日常 0 新增消耗）</div>
-          <div class="kpi-label pro-only">目標上限 85（已達）｜ 距硬中止 90 剩 5 個</div>
+          <div class="kpi-val ok">0 / 100</div>
+          <div class="kpi-label novice-only ok">2027-01 月度已重置（待雲端 OAuth 核實；距目標上限 85 剩 85 個，距硬中止 90 剩 90 個）</div>
+          <div class="kpi-label pro-only">目標上限 85｜ 距硬中止 90 剩 90 個（2027-01）</div>
         </div>
         <div class="card">
           <div class="kpi-label">主線狀態（Frozen Path A）</div>
@@ -140,8 +140,8 @@
 
       <div class="callout warn-box" id="first-screen-risk-banner">
         <strong>[首屏風險提示 · 必讀]</strong>
-        <strong>(1) 存活者偏差（Survivorship Bias）：</strong> 71 股池係用 2026 年仲上市嘅美股大股回推去 2019 年，無計已退市/破產公司，歷史回報會偏樂觀；
-        <strong>(2) 多重檢驗未達 95% 門檻：</strong> 按最新累計試錯分母 <strong>N=74</strong> 重算，F9 嘅 DSR 上界為 <strong>58.53%</strong>（v5.7 原值 62.71% @ N=55），均遠低於 95%，未能排除運氣成份，因此 2027 年只會做純模擬紙倉驗證，絕不落真錢！
+        <strong>(1) 存活者偏差（Survivorship Bias）：</strong> 71/110 股池係用 2026 年仲上市嘅美股大股回推去 2019 年，無計已退市/破產公司，歷史回報會偏樂觀；
+        <strong>(2) 多重檢驗未達 95% 門檻：</strong> 按最新累計試錯分母 <strong>N=115</strong> 重算，F9（31 股）嘅 DSR 上界為 <strong>52.43%</strong>（v5.7 原值 62.71% @ N=55）；v5.9 最佳副線候選 <code>C2_TrailStop_Relax</code>（110 股池）嘅 DSR 為 <strong>32.4% @ N=115</strong>，兩者均遠低於 95%，未能排除運氣成份，因此 2027 年只會做純模擬紙倉驗證，絕不落真錢！
       </div>
 
       <section class="grid-2">
@@ -235,6 +235,28 @@
         </table>
       </div>
 
+      <div class="card" id="v59-shadow-explore-card">
+        <h2>v5.9 110 股池真實 8 年三軌探索（2019-12-02..2026-12-18 · 含存活者偏差）</h2>
+        <div class="kpi-label" style="margin-bottom:8px;">
+          對照說明：<code>C2_TrailStop_Relax</code>（Trailing Stop Relaxation = 14%）為目前最佳 Shadow 候選（<code>ex-Top 3 = +$76,083</code>），但 <strong>DSR 32.4% @ N=115</strong>（遠低於 95% 門檻，未證樣本外）；<code>U88_S5_Macro</code> 謙卑對照細節因 Drive API 暫遇 403 限流待回讀，標記 <code>【未知】</code>。
+        </div>
+        <table>
+          <thead><tr><th>組別 / 候選</th><th class="num">筆數</th><th class="num">總回報</th><th class="num">MaxDD</th><th class="num">Sharpe</th><th class="num">DSR</th><th class="num">2022 熊市</th></tr></thead>
+          <tbody>
+            <tr><td><strong>C2_TrailStop_Relax</strong> (14%)</td><td class="num">337</td><td class="num ok">+206.5%</td><td class="num">-24.54%</td><td class="num">0.801</td><td class="num warn">32.4% @ N=115</td><td class="num">-9.85%</td></tr>
+            <tr><td>REF_F9_Baseline (110 股)</td><td class="num">448</td><td class="num">+158.5%</td><td class="num">-23.44%</td><td class="num">0.605</td><td class="num warn">16.9% @ N=110</td><td class="num ok">-1.43%</td></tr>
+            <tr><td>B0_VOO_100 (基準)</td><td class="num">—</td><td class="num">+159.8%</td><td class="num bad">-34.00%</td><td class="num">0.647</td><td class="num">—</td><td class="num bad">-18.67%</td></tr>
+            <tr><td>U88_S5_Macro (謙卑對照)</td><td class="num">【未知】</td><td class="num">【未知】</td><td class="num">【未知】</td><td class="num">【未知】</td><td class="num">【未知】</td><td class="num">【未知】</td></tr>
+          </tbody>
+        </table>
+        <div class="sub-note" style="margin-top:8px;">
+          <strong>已否決變體（勿重試）：</strong> <code>S1_Pullback_MeanRev</code> (+49.2%)、<code>S2_LowVol_Quality</code> (+9.4%)、<code>S3_Sector_DualMom</code> (+28.8%)、<code>C3_F9+Pullback</code> (+89.1%)、<code>C1_VolParity_Sizing</code> (+72.2%, MaxDD -17.64%, Util 62.0%)。
+        </div>
+        <div class="sub-note" style="margin-top:4px;">
+          <strong>【未知】未證清單：</strong> SHV 券商 QII 預扣稅退稅率、<code>agy</code> 即時配額計費、PR #32 新增 38 股歷史股息深度（<code>corp_actions</code>）、2x 滑點壓力與滾動 12M Sharpe。
+        </div>
+      </div>
+
       <div class="card">
         <h2>[詞彙] 白話術語翻譯卡（點擊展開，新手 1 分鐘睇懂）</h2>
         <details open>
@@ -244,7 +266,7 @@
             <div class="gloss-item"><strong>MaxDD（最大回撤）</strong><br/>歷史上從最高位跌到最深谷底嘅跌幅；F9 只有 -17.49%，約為 VOO（-34%）一半。</div>
             <div class="gloss-item"><strong>Stage 2 + PIT RS</strong><br/>只買處於上升趨勢（股價&gt;50日線&gt;200日線）且過去半年跑贏大市前 30% 嘅強勢股，嚴禁偷看未來數據（PIT）。</div>
             <div class="gloss-item"><strong>Ulcer 質量分（B1–B5）</strong><br/>量度一隻股升得「順唔順」；真實 8 年顯示 B3（40–60%）與 B5（80–100%）最穩健，B1 雖回報高但回撤達 -27.93%。</div>
-            <div class="gloss-item"><strong>DSR（多重檢驗門檻）</strong><br/>測試太多組策略容易靠運氣；F9 喺最新分母 N=74 下 DSR 為 58.53%（v5.7 原 N=55 為 62.71%，未達 95%），所以先要靠 2027 模擬 60 筆真實前瞻驗證。</div>
+            <div class="gloss-item"><strong>DSR（多重檢驗門檻）</strong><br/>測試太多組策略容易靠運氣；F9 喺最新分母 N=115 下 DSR 為 52.43%（v5.7 原 N=55 為 62.71%，未達 95%），所以先要靠 2027 模擬 60 筆真實前瞻驗證。</div>
             <div class="gloss-item"><strong>Frozen Path A（鎖死主線）</strong><br/>19 個原始基準參數用密碼學雜湊鎖死，任何實驗都唔會污染主線。</div>
           </div>
         </details>
@@ -302,7 +324,7 @@
             <li>週線嚴格因果檢查（<code>weekly_strict_lt_violations</code>）：<strong class="ok">0</strong>（零未來函數）</li>
             <li>拆股連續性異常剔除：<code>HON</code></li>
             <li>遲上市（Late IPO）誠實標註：<code>ARM, DOW, GEV, NET, PLTR</code></li>
-            <li>數據來源標記：<code>real_8y_cache</code>（數據截至 2026-12-18；網頁生成 2026-12-29 15:52 HKT）</li>
+            <li>數據來源標記：<code>real_8y_cache</code>（數據截至 2026-12-18；網頁生成 2027-01-02 19:03 HKT）</li>
             <li>單一真相源（SSOT）：<code>docs/index.html</code>（同步輸出至 Drive <code>HFE-Dual-Persona-Quant-Portal-2026-12-23.html</code>）</li>
           </ul>
         </div>
@@ -312,7 +334,7 @@
           <ul style="margin:6px 0 0 18px;padding:0;font-size:13px;">
             <li>Frozen Path A 檔案 SHA-256：<code>0c6ddddd144c...</code>（LOCKED）</li>
             <li>Frozen Path A 參數 SHA-256：<code>4861c0a3c65e...</code></li>
-            <li>DSR 累計分母對齊：最新 <code>N=74</code>（DSR 58.53%，SR0=0.9139）；v5.7 凍結紀錄 <code>N=55</code>（62.71%）</li>
+            <li>DSR 累計分母對齊：最新 <code>N=115</code>（DSR 52.43%，SR0=0.9730）；v5.7 凍結紀錄 <code>N=55</code>（62.71%）</li>
             <li>API 預算硬鎖：每日只讀掃描 <code>&lt;= 36</code> 次（含預留財報日曆額度，35 股滿載實測通過）</li>
             <li>紅隊硬閘 7/7 + 鹽匙硬閘 7/7 + Pre-Merge Reviewer 硬鎖全部啟用</li>
           </ul>
