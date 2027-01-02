@@ -1,0 +1,67 @@
+name: Portal Static-HTML & Leak Guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  portal-guard:
+    name: Verify public portal contains only audited static HTML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enforce static-HTML-only allowlist & hygiene
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+          import pathlib, re, sys
+
+          root = pathlib.Path(".")
+          allowed = {".nojekyll", "README.md", "index.html"}
+          forbidden_exts = {".py", ".env", ".pem", ".key", ".sh", ".json", ".toml", ".yaml"}
+          errors = []
+
+          for p in root.rglob("*"):
+              if not p.is_file():
+                  continue
+              rel = p.relative_to(root).as_posix()
+              if rel.startswith(".git/") or rel.startswith(".github/"):
+                  continue
+              if p.suffix.lower() in forbidden_exts:
+                  errors.append(f"Forbidden file type in public portal: {rel}")
+              elif rel not in allowed:
+                  errors.append(f"Unexpected file outside allowlist: {rel}")
+
+          idx_path = root / "index.html"
+          if not idx_path.exists():
+              errors.append("Missing index.html")
+          else:
+              html = idx_path.read_text(encoding="utf-8")
+              if "</html>" not in html.lower():
+                  errors.append("index.html missing closing </html>")
+              if "\ufffd" in html:
+                  errors.append("index.html contains U+FFFD replacement character")
+              emoji_hits = re.findall(r"[\U00010000-\U0010ffff]", html)
+              if emoji_hits:
+                  errors.append(f"index.html contains {len(emoji_hits)} 4-byte emoji(s)")
+              path_hits = re.findall(r"(?<![A-Za-z0-9:/])/(?:Users|home)/[A-Za-z0-9_.-]+", html)
+              if path_hits:
+                  errors.append(f"index.html contains hardcoded local path(s): {path_hits[:3]}")
+
+          if errors:
+              for e in errors:
+                  print(f"ERROR: {e}", file=sys.stderr)
+              sys.exit(1)
+          print("PORTAL_GUARD_PASS: static-HTML allowlist & hygiene clean.")
+          PY
